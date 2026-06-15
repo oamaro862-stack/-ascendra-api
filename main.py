@@ -1,6 +1,7 @@
 ﻿from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import requests
+import os
 
 app = FastAPI()
 
@@ -38,3 +39,8 @@ def buscar_negocios(nicho: str, ciudad: str, api_key: str, cantidad: int = 20):
 @app.get("/")
 def root():
     return {"status": "Ascendra API funcionando"}
+
+if __name__ == "__main__":
+    import uvicorn
+    port = int(os.environ.get("PORT", 8080))
+    uvicorn.run(app, host="0.0.0.0", port=port)
